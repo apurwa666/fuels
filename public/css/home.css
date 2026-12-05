@@ -48,6 +48,13 @@
 @keyframes win{0%{opacity:0;translate:0 40px;filter:blur(10px)}22%,78%{opacity:1;translate:0 0;filter:blur(0)}100%{opacity:0;translate:0 -40px;filter:blur(10px)}}
 @keyframes leave{0%,70%{opacity:1;translate:0 0;filter:blur(0)}100%{opacity:0;translate:0 -40px;filter:blur(10px)}}
 @keyframes stay{0%{opacity:0;translate:0 40px;filter:blur(10px)}30%,100%{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes rev-out{0%,58%{opacity:1;translate:0 0;scale:1;filter:blur(0);animation-timing-function:cubic-bezier(.45,0,.55,1)}100%{opacity:0;translate:0 -56px;scale:.97;filter:blur(4px)}}
+@keyframes rev-in{0%{opacity:0;translate:0 56px;scale:.98;filter:blur(4px);animation-timing-function:cubic-bezier(.22,.61,.36,1)}100%{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
+@keyframes cs-win{0%{opacity:0;translate:0 36px;filter:blur(3px);animation-timing-function:cubic-bezier(.22,.61,.36,1)}26%{opacity:1;translate:0 0;filter:blur(0)}74%{opacity:1;translate:0 0;filter:blur(0);animation-timing-function:cubic-bezier(.55,0,.78,.4)}100%{opacity:0;translate:0 -36px;filter:blur(3px)}}
+@keyframes cs-leave{0%,72%{opacity:1;translate:0 0;filter:blur(0);animation-timing-function:cubic-bezier(.55,0,.78,.4)}100%{opacity:0;translate:0 -36px;filter:blur(3px)}}
+@keyframes cs-stay{0%{opacity:0;translate:0 36px;filter:blur(3px);animation-timing-function:cubic-bezier(.22,.61,.36,1)}30%,100%{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes wk-ones{from{translate:0 0}to{translate:0 -12em}}
+@keyframes wk-tens{from{translate:0 0}to{translate:0 -1em}}
 @keyframes shrink{to{scale:.93;opacity:.5}}
 @keyframes fan{from{rotate:var(--r);translate:var(--x) 40px;opacity:.5}to{rotate:0deg;translate:0 0;opacity:1}}
 @keyframes flip{from{opacity:0;transform:perspective(900px) rotateX(75deg)}to{opacity:1;transform:perspective(900px) rotateX(0)}}
@@ -86,6 +93,13 @@
 .fm-home .ly{animation:win linear both;animation-timeline:--sc;animation-range:contain var(--a) contain var(--b)}
 .fm-home .shr{animation:shr linear both;animation-timeline:--sc;animation-range:contain 5% contain 50%}
 .fm-home .grw{animation:grw linear both;animation-timeline:--sc;animation-range:contain 10% contain 55%}
+/* Revenue scene: a longer, eased handoff. "Meetings → Revenue" finishes first, holds,
+   then eases out before the next message eases in, with only a light overlap. */
+.fm-home #revenue.scene{height:2000px}
+.fm-home #revenue .shr{animation-range:contain 0% contain 30%}
+.fm-home #revenue .grw{animation-range:contain 2% contain 32%}
+.fm-home #revenue .ly.lead{animation-name:rev-out;animation-range:contain 0% contain 64%}
+.fm-home #revenue .ly.last{animation-name:rev-in;animation-range:contain 56% contain 88%}
 @media (min-width: 900px){
 .fm-home .pin{height:2400px;view-timeline:--pin;padding-bottom:16px}
 .fm-home .pin-stick{position:sticky;top:0;height:auto;min-height:min(100vh, 860px);padding:84px 0 24px!important}
@@ -114,13 +128,24 @@
 .fm-home .seg{transform-origin:left;animation:grow linear both;animation-timeline:--sc;animation-range:contain var(--a) contain var(--b)}
 .fm-home .cbar{transform-origin:left;animation:grow linear both;animation-timeline:--sc;animation-range:contain 0% contain 92%}
 }
+/* Case study (#results): on desktop both sides are scroll-linked. The stat cards
+   light up and their numbers roll as the matching chapter comes in. */
+/* Chapters: evenly spaced, eased handoffs with a short overlap and a light blur */
+@supports (animation-timeline: view()){
+@media (min-width: 900px){
+.fm-home #results.long{height:3200px}
+.fm-home #results .ly{animation-name:cs-win}
+.fm-home #results .ly.lead{animation-name:cs-leave}
+.fm-home #results .ly.last{animation-name:cs-stay}
+/* Week counter: an odometer that rolls through every week, 00 → 12, with the scroll.
+   The ones wheel turns 0…9, 0, 1, 2; the tens wheel turns over only as 09 becomes 10. */
+.fm-home #results .wk-ones{animation:wk-ones linear both;animation-timeline:--sc;animation-range:contain 0% contain 92%}
+.fm-home #results .wk-tens{animation:wk-tens linear both;animation-timeline:--sc;animation-range:contain 69% contain 76.67%}
+}
+}
 @media (max-width: 899px){
-.fm-home .long .stage>div>div:last-child{grid-template-columns:minmax(0,1fr)!important}
-.fm-home .long .stage>div>div:last-child>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-.fm-home .long{height:auto!important}
-.fm-home .long .stage{position:static;height:auto}
+.fm-home #results .res-grid{grid-template-columns:minmax(0,1fr)!important}
 .fm-home .long .stack{display:flex!important}
-.fm-home .long .ly,.fm-home .long .on,.fm-home .long .roll,.fm-home .long .seg{animation:none!important}
 }
 @media (prefers-reduced-motion: reduce){
 .fm-home *{animation:none!important;transition:none!important}

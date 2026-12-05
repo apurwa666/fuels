@@ -42,7 +42,10 @@
 .fm-home .mnav.open{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s}
 .fm-home .mnav>a{position:relative;text-decoration:none;font-size:18px;font-weight:600;padding:14px 16px;border-radius:18px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),background-color .2s}
 .fm-home .mnav.open>a{opacity:1;transform:none;transition-delay:calc(var(--i) * 40ms + 60ms)}
-.fm-home .mnav>a:not(.btn):active{background:rgba(255,255,255,.7)}
+/* The open menu is solid white, not glass, so page content never shows through it */
+.fm-home .mnav.lg{background:#FFFFFF;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(17,19,31,.08);box-shadow:0 18px 48px rgba(17,19,31,.16)}
+.fm-home .mnav.lg::before{display:none}
+.fm-home .mnav>a:not(.btn):active{background:#F1F3EC}
 .fm-home .mnav>a.btn{margin-top:6px;min-height:52px;font-size:16px}
 }
 @media (max-width: 599px){
@@ -55,7 +58,7 @@
 .fm-home .wrap,.fm-case .wrap{padding:0 20px}
 }
 
-/* ---------- Tablet band where the pinned results scene is narrow ---------- */
+/* ---------- Tablet band where the results grid is narrow ---------- */
 @media (min-width: 900px) and (max-width: 1150px){
 .fm-home .res-grid{gap:36px!important}
 .fm-home .res-stats{gap:12px!important}
