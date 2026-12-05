@@ -7,7 +7,17 @@ export const metadata: Metadata = {
   title: 'FuelMails | Fueling your growth',
   description:
     'We build and run your B2B pipeline end to end, from lead generation and first touch to closed deals. One team, accountable for revenue rather than activity.',
-  icons: { icon: '/images/logo.png', shortcut: '/images/logo.png', apple: '/images/logo.png' },
+  // Square versions of the logo mark (the original logo.png is wider than tall, so
+  // browsers squeezed it into the square tab icon and it looked thin).
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
