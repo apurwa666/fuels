@@ -214,6 +214,19 @@ html.m-reveal .fm-home .on:not(.in) .seg{transform:scaleX(0)}
 /* Respect reduced motion for everything added here too */
 @media (prefers-reduced-motion: reduce){
 .fm-home *,.fm-case *{animation:none!important;transition:none!important}
+
+/* Without motion the scroll scenes can't hand one message over to the next,
+   so on any screen size they become ordinary sections, as on phones.
+   (Otherwise the Revenue and Results messages all sit on top of each other.) */
+.fm-home .scene,.fm-home .pin{height:auto!important}
+.fm-home .scene .stage{position:static!important;height:auto!important;overflow:visible!important}
+.fm-home .scene .stack{display:flex!important;flex-direction:column}
+.fm-home .svc{position:relative!important;top:auto!important;box-shadow:none!important}
+/* Pipeline: the sideways slide becomes a swipe/scroll carousel */
+.fm-home .pin-stick{position:static!important;min-height:0!important}
+.fm-home .pin-track{display:flex!important;width:auto!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:calc(12*var(--u))}
+.fm-home .pin-card{flex:0 0 min(calc(340*var(--u)), 78vw);scroll-snap-align:start}
+.fm-home .rail,.fm-home .spk{display:none!important}
 }
 
 /* Problem section: the stage rows step in one after another when a tab is picked */
