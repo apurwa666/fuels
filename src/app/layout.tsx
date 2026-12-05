@@ -1,39 +1,35 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import { ClientRoot } from '@/components/client-root';
+import { MobileReveal } from './mobile-reveal';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'FuelMails - Fueling Your Marketing Momentum',
-  description: 'A SaaS email marketing platform to help businesses grow their campaigns.',
-  icons: {
-    icon: [
-      { url: '/images/logo.png', type: 'image/png' },
-      { url: '/images/logo.png', sizes: '32x32', type: 'image/png' },
-      { url: '/images/logo.png', sizes: '16x16', type: 'image/png' },
-      { url: '/images/logo.png', sizes: '192x192', type: 'image/png' },
-    ],
-    shortcut: '/images/logo.png',
-    apple: [
-      { url: '/images/logo.png', sizes: '180x180', type: 'image/png' },
-    ],
-  },
+  title: 'FuelMails | Fueling your growth',
+  description:
+    'We build and run your B2B pipeline end to end, from lead generation and first touch to closed deals. One team, accountable for revenue rather than activity.',
+  icons: { icon: '/images/logo.png', shortcut: '/images/logo.png', apple: '/images/logo.png' },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-        <link rel="icon" type="image/png" href="/images/logo.png" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap"
+        />
+        {/* Served as static files on purpose: the bundler's CSS minifier folds
+            animation-timeline into the animation shorthand, which browsers reject,
+            and that silently kills every scroll-driven animation. Each file is
+            scoped to its page's root class (.fm-home / .fm-case). */}
+        <link rel="stylesheet" href="/css/home.css" />
+        <link rel="stylesheet" href="/css/case-study.css" />
+        {/* Tablet and phone layer: must load after the two design stylesheets. */}
+        <link rel="stylesheet" href="/css/responsive.css" />
       </head>
-      <body className="font-body antialiased overflow-x-hidden">
+      <body>
         {/* Meta Pixel Code */}
         <Script id="fb-pixel" strategy="afterInteractive">
           {`
@@ -50,15 +46,16 @@ export default function RootLayout({
           `}
         </Script>
         <noscript>
-          <img 
-            height="1" 
-            width="1" 
+          <img
+            height="1"
+            width="1"
             style={{ display: 'none' }}
             src="https://www.facebook.com/tr?id=1963646921020614&ev=PageView&noscript=1"
             alt=""
           />
         </noscript>
-        <ClientRoot>{children}</ClientRoot>
+        {children}
+        <MobileReveal />
       </body>
     </html>
   );
