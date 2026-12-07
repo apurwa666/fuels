@@ -65,7 +65,7 @@
 /* The open menu is solid white, not glass, so page content never shows through it */
 .fm-home .mnav.lg{background:#FFFFFF;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(17,19,31,.08);box-shadow:0 calc(18*var(--u)) calc(48*var(--u)) rgba(17,19,31,.16)}
 .fm-home .mnav.lg::before{display:none}
-.fm-home .mnav>a:not(.btn):active{background:#F1F3EC}
+.fm-home .mnav>a:not(.btn):active{background:#EEF3F7}
 .fm-home .mnav>a.btn{margin-top:calc(6*var(--u));min-height:calc(52*var(--u));font-size:calc(16*var(--u))}
 }
 @media (max-width: 599px){
@@ -107,7 +107,7 @@
 /* Stage explorer: vertical tab list becomes a swipeable chip strip */
 .fm-home .stage-tabs{flex:1 1 100%!important;flex-direction:row!important;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 calc(-32*var(--u));padding:2px calc(32*var(--u)) calc(6*var(--u));scroll-padding-inline:calc(32*var(--u));gap:calc(8*var(--u))!important}
 .fm-home .stage-tabs::-webkit-scrollbar{display:none}
-.fm-home .stage-tab{flex:none;scroll-snap-align:start;min-height:calc(46*var(--u))!important;padding:calc(10*var(--u)) calc(16*var(--u))!important;gap:calc(10*var(--u))!important;border:1px solid #D5E2B0!important;white-space:nowrap}
+.fm-home .stage-tab{flex:none;scroll-snap-align:start;min-height:calc(46*var(--u))!important;padding:calc(10*var(--u)) calc(16*var(--u))!important;gap:calc(10*var(--u))!important;border:1px solid #BCE6F5!important;white-space:nowrap}
 .fm-home .stage-tab>span:last-child{display:none}
 .fm-home .stage-panel{flex:1 1 100%!important;border-radius:calc(24*var(--u))!important}
 .fm-home .stage-panel .panel{padding:calc(26*var(--u)) calc(24*var(--u))!important}

@@ -41,7 +41,7 @@ export default function CaseStudyPage() {
     const p = c(a, b);
     const active = t >= a && t < b;
     const done = t >= b;
-    const items = m.items.map((x, j) => ({ t: x, op: p > (j + 0.5) / 3.5 ? 1 : 0.25, c: p > (j + 0.5) / 3.5 ? '#C9F24D' : '#E2E4DA' }));
+    const items = m.items.map((x, j) => ({ t: x, op: p > (j + 0.5) / 3.5 ? 1 : 0.25, c: p > (j + 0.5) / 3.5 ? '#5CE1FF' : '#DDE5EA' }));
     let big = '';
     if (i === 0) big = fmt(5600 * ease(p)) + (p >= 1 ? '+' : '');
     if (i === 1) big = p >= 1 ? 'Clean list' : (p > 0 ? 'Cleaning…' : '—');
@@ -51,18 +51,18 @@ export default function CaseStudyPage() {
       n: m.n, name: m.name, items, big, dots: dots(m.dots),
       state: done ? 'Done' : (active ? 'Running' : 'Queued'),
       bg: active ? '#7B2FF7' : '#FFFFFF', fg: active ? '#FFFFFF' : '#11131F',
-      bd: active ? '#7B2FF7' : (done ? '#C9F24D' : '#E2E4DA'), tagBg: active ? 'rgba(255,255,255,0.2)' : (done ? '#C9F24D' : '#F4F5EF'),
-      cls: active ? 'live' : '', flowOp: active || done ? 1 : 0.2, track: active ? 'rgba(255,255,255,0.35)' : '#E2E4DA', dotC: active ? '#C9F24D' : '#7B2FF7'
+      bd: active ? '#7B2FF7' : (done ? '#5CE1FF' : '#DDE5EA'), tagBg: active ? 'rgba(255,255,255,0.2)' : (done ? '#5CE1FF' : '#F3F7FA'),
+      cls: active ? 'live' : '', flowOp: active || done ? 1 : 0.2, track: active ? 'rgba(255,255,255,0.35)' : '#DDE5EA', dotC: active ? '#5CE1FF' : '#7B2FF7'
     };
   });
   const partners = Math.round(13 * c(0.72, 0.95));
-  const tokColor = (i: number) => (i < 5 ? '#7B2FF7' : (i < 8 ? '#C9F24D' : '#FFFFFF'));
+  const tokColor = (i: number) => (i < 5 ? '#7B2FF7' : (i < 8 ? '#5CE1FF' : '#FFFFFF'));
   const tokens = Array.from({ length: 13 }, (_, i) => ({ on: i < partners, off: i >= partners, c: tokColor(i) }));
   const oneP = ease(c(0.75, 0.97));
   const recP = ease(c(0.82, 1));
   const did = [
     { n: '01', t: 'Lead generation', d: 'Sourced 5,600+ prospects from scratch across two lists: 5,000+ individuals and 600+ organisations, using public records and organisational research.', bg: '#FFFFFF', fg: '#11131F' },
-    { n: '02', t: 'Qualification', d: 'Cleaned, de-duplicated and enriched every contact with a verified email, title and organisation.', bg: '#C9F24D', fg: '#11131F' },
+    { n: '02', t: 'Qualification', d: 'Cleaned, de-duplicated and enriched every contact with a verified email, title and organisation.', bg: '#5CE1FF', fg: '#11131F' },
     { n: '03', t: 'Outreach', d: 'Ran email and LinkedIn together on the same contacts so each channel reinforced the other, and built relationships with key industry voices on Twitter.', bg: '#FFFFFF', fg: '#11131F' },
     { n: '04', t: 'Conversion', d: 'Booked meetings with warmed contacts and turned them into partnerships and revenue. Built a structured tracker for institutional funding opportunities.', bg: '#7B2FF7', fg: '#FFFFFF' }
   ];
@@ -99,12 +99,12 @@ export default function CaseStudyPage() {
     <section style={{ padding: "calc(72*var(--u)) 0 calc(48*var(--u))", background: "#FFFFFF" }}>
     <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: "calc(24*var(--u))" }}>
     <p className="eyebrow up" style={{ color: "#7B2FF7" }}>Case study · Global health organization</p>
-    <h1 className="disp up" style={{ fontSize: "clamp(calc(44*var(--u)), 6vw, calc(88*var(--u)))", lineHeight: "0.98", fontWeight: "700", maxWidth: "calc(1080*var(--u))", animationDelay: ".1s" }}>From no list and no process to <span style={{ color: "#7B2FF7", background: "linear-gradient(transparent 70%, #C9F24D 70%, #C9F24D 90%, transparent 90%)", WebkitBoxDecorationBreak: "clone", boxDecorationBreak: "clone" }}>13 partnerships</span> <span className="ser">in 12 weeks.</span></h1>
+    <h1 className="disp up" style={{ fontSize: "clamp(calc(44*var(--u)), 6vw, calc(88*var(--u)))", lineHeight: "0.98", fontWeight: "700", maxWidth: "calc(1080*var(--u))", animationDelay: ".1s" }}>From no list and no process to <span style={{ color: "#7B2FF7", background: "linear-gradient(transparent 70%, #5CE1FF 70%, #5CE1FF 90%, transparent 90%)", WebkitBoxDecorationBreak: "clone", boxDecorationBreak: "clone" }}>13 partnerships</span> <span className="ser">in 12 weeks.</span></h1>
     <p className="up" style={{ margin: "0", fontSize: "calc(20*var(--u))", lineHeight: "1.55", color: "#4A4E5A", maxWidth: "calc(760*var(--u))", animationDelay: ".2s" }}>Building a full outbound pipeline from zero for a global health organization. No paid media. Everything came from outbound and relationship-building.</p>
     <div className="up" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(calc(200*var(--u)), 100%), 1fr))", gap: "calc(12*var(--u))", marginTop: "calc(16*var(--u))", animationDelay: ".3s" }}>
-    <div style={{ background: "#F4F5EF", borderRadius: "calc(20*var(--u))", padding: "calc(22*var(--u))" }}><p className="disp" style={{ fontSize: "calc(44*var(--u))", fontWeight: "700" }}>5,600+</p><p style={{ margin: "calc(4*var(--u)) 0 0", color: "#4A4E5A", fontSize: "calc(14*var(--u))" }}>Prospects sourced from zero</p></div>
-    <div style={{ background: "#C9F24D", borderRadius: "calc(20*var(--u))", padding: "calc(22*var(--u))" }}><p className="disp" style={{ fontSize: "calc(44*var(--u))", fontWeight: "700" }}>13</p><p style={{ margin: "calc(4*var(--u)) 0 0", fontSize: "calc(14*var(--u))" }}>New partnerships, incl. Fortune 500</p></div>
-    <div style={{ background: "#F4F5EF", borderRadius: "calc(20*var(--u))", padding: "calc(22*var(--u))" }}><p className="disp" style={{ fontSize: "calc(44*var(--u))", fontWeight: "700" }}>$64,263</p><p style={{ margin: "calc(4*var(--u)) 0 0", color: "#4A4E5A", fontSize: "calc(14*var(--u))" }}>One-time revenue</p></div>
+    <div style={{ background: "#F3F7FA", borderRadius: "calc(20*var(--u))", padding: "calc(22*var(--u))" }}><p className="disp" style={{ fontSize: "calc(44*var(--u))", fontWeight: "700" }}>5,600+</p><p style={{ margin: "calc(4*var(--u)) 0 0", color: "#4A4E5A", fontSize: "calc(14*var(--u))" }}>Prospects sourced from zero</p></div>
+    <div style={{ background: "#5CE1FF", borderRadius: "calc(20*var(--u))", padding: "calc(22*var(--u))" }}><p className="disp" style={{ fontSize: "calc(44*var(--u))", fontWeight: "700" }}>13</p><p style={{ margin: "calc(4*var(--u)) 0 0", fontSize: "calc(14*var(--u))" }}>New partnerships, incl. Fortune 500</p></div>
+    <div style={{ background: "#F3F7FA", borderRadius: "calc(20*var(--u))", padding: "calc(22*var(--u))" }}><p className="disp" style={{ fontSize: "calc(44*var(--u))", fontWeight: "700" }}>$64,263</p><p style={{ margin: "calc(4*var(--u)) 0 0", color: "#4A4E5A", fontSize: "calc(14*var(--u))" }}>One-time revenue</p></div>
     <div style={{ background: "#7B2FF7", color: "#FFFFFF", borderRadius: "calc(20*var(--u))", padding: "calc(22*var(--u))" }}><p className="disp" style={{ fontSize: "calc(44*var(--u))", fontWeight: "700" }}>$30K<span style={{ fontSize: "calc(20*var(--u))" }}>/mo</span></p><p style={{ margin: "calc(4*var(--u)) 0 0", fontSize: "calc(14*var(--u))" }}>New recurring revenue</p></div>
     </div>
     </div>
@@ -112,7 +112,7 @@ export default function CaseStudyPage() {
 
     <section id="engine" style={{ padding: "calc(56*var(--u)) 0 calc(96*var(--u))", background: "#FFFFFF" }}>
     <div className="wrap">
-    <div style={{ background: "#F4F5EF", border: "1px solid #E2E4DA", borderRadius: "calc(32*var(--u))", padding: "clamp(calc(24*var(--u)), 3.5vw, calc(44*var(--u)))", display: "flex", flexDirection: "column", gap: "calc(28*var(--u))" }}>
+    <div style={{ background: "#F3F7FA", border: "1px solid #DDE5EA", borderRadius: "calc(32*var(--u))", padding: "clamp(calc(24*var(--u)), 3.5vw, calc(44*var(--u)))", display: "flex", flexDirection: "column", gap: "calc(28*var(--u))" }}>
     <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "calc(16*var(--u))" }}>
     <div><p className="eyebrow" style={{ color: "#7B2FF7" }}>The pipeline engine</p><h2 className="disp" style={{ fontSize: "clamp(calc(30*var(--u)), 3.4vw, calc(46*var(--u)))", fontWeight: "700", marginTop: "calc(8*var(--u))", lineHeight: "1.05" }}>Watch the 12 weeks run.</h2></div>
     <div style={{ display: "flex", alignItems: "center", gap: "calc(14*var(--u))", flexWrap: "wrap" }}>
@@ -121,7 +121,7 @@ export default function CaseStudyPage() {
     <button type="button" className="btn" onClick={replay} style={{ background: "#FFFFFF", color: "#11131F", minHeight: "calc(44*var(--u))", padding: "0 calc(18*var(--u))", border: "1.5px solid #11131F" }}>Replay</button>
     </div>
     </div>
-    <div style={{ height: "calc(6*var(--u))", borderRadius: "calc(999*var(--u))", background: "#E2E4DA", overflow: "hidden" }}><div className="fillbar" style={{ height: "calc(6*var(--u))", background: "#7B2FF7", width: pct }}></div></div>
+    <div style={{ height: "calc(6*var(--u))", borderRadius: "calc(999*var(--u))", background: "#DDE5EA", overflow: "hidden" }}><div className="fillbar" style={{ height: "calc(6*var(--u))", background: "#7B2FF7", width: pct }}></div></div>
 
     <div className="eng-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(calc(220*var(--u)), 100%), 1fr))", gap: "calc(14*var(--u))" }}>
     {(stages).map((s, s_i) => (<Fragment key={s_i}>
@@ -138,16 +138,16 @@ export default function CaseStudyPage() {
     </div>
 
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(calc(320*var(--u)), 100%), 1fr))", gap: "calc(14*var(--u))" }}>
-    <div style={{ background: "#FFFFFF", border: "1px solid #E2E4DA", borderRadius: "calc(22*var(--u))", padding: "calc(22*var(--u))", display: "flex", flexDirection: "column", gap: "calc(16*var(--u))" }}>
+    <div style={{ background: "#FFFFFF", border: "1px solid #DDE5EA", borderRadius: "calc(22*var(--u))", padding: "calc(22*var(--u))", display: "flex", flexDirection: "column", gap: "calc(16*var(--u))" }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}><p style={{ margin: "0", fontWeight: "600" }}>Partnerships signed</p><p className="disp" style={{ fontSize: "calc(40*var(--u))", fontWeight: "700", fontVariantNumeric: "tabular-nums" }}>{partners}</p></div>
     <div style={{ display: "grid", gridTemplateColumns: "repeat(13, minmax(0, 1fr))", gap: "calc(6*var(--u))" }} aria-label="5 corporate, 3 referral, 5 co-hosting or program partnerships">
-    {(tokens).map((k, k_i) => (<Fragment key={k_i}>{(k.on) && (<Fragment><span className="pop" style={{ aspectRatio: "1", borderRadius: "50%", background: k.c, border: "2px solid #11131F" }}></span></Fragment>)}{(k.off) && (<Fragment><span style={{ aspectRatio: "1", borderRadius: "50%", border: "2px dashed #C9CBC0" }}></span></Fragment>)}</Fragment>))}
+    {(tokens).map((k, k_i) => (<Fragment key={k_i}>{(k.on) && (<Fragment><span className="pop" style={{ aspectRatio: "1", borderRadius: "50%", background: k.c, border: "2px solid #11131F" }}></span></Fragment>)}{(k.off) && (<Fragment><span style={{ aspectRatio: "1", borderRadius: "50%", border: "2px dashed #C3CED5" }}></span></Fragment>)}</Fragment>))}
     </div>
-    <div className="mono" style={{ display: "flex", flexWrap: "wrap", gap: "calc(14*var(--u))", fontSize: "calc(12*var(--u))" }}><span style={{ display: "flex", alignItems: "center", gap: "calc(6*var(--u))" }}><span style={{ width: "calc(10*var(--u))", height: "calc(10*var(--u))", borderRadius: "50%", background: "#7B2FF7" }}></span>5 corporate</span><span style={{ display: "flex", alignItems: "center", gap: "calc(6*var(--u))" }}><span style={{ width: "calc(10*var(--u))", height: "calc(10*var(--u))", borderRadius: "50%", background: "#C9F24D", border: "1px solid #11131F" }}></span>3 referral</span><span style={{ display: "flex", alignItems: "center", gap: "calc(6*var(--u))" }}><span style={{ width: "calc(10*var(--u))", height: "calc(10*var(--u))", borderRadius: "50%", background: "#FFFFFF", border: "1px solid #11131F" }}></span>5 co-hosting or program</span></div>
+    <div className="mono" style={{ display: "flex", flexWrap: "wrap", gap: "calc(14*var(--u))", fontSize: "calc(12*var(--u))" }}><span style={{ display: "flex", alignItems: "center", gap: "calc(6*var(--u))" }}><span style={{ width: "calc(10*var(--u))", height: "calc(10*var(--u))", borderRadius: "50%", background: "#7B2FF7" }}></span>5 corporate</span><span style={{ display: "flex", alignItems: "center", gap: "calc(6*var(--u))" }}><span style={{ width: "calc(10*var(--u))", height: "calc(10*var(--u))", borderRadius: "50%", background: "#5CE1FF", border: "1px solid #11131F" }}></span>3 referral</span><span style={{ display: "flex", alignItems: "center", gap: "calc(6*var(--u))" }}><span style={{ width: "calc(10*var(--u))", height: "calc(10*var(--u))", borderRadius: "50%", background: "#FFFFFF", border: "1px solid #11131F" }}></span>5 co-hosting or program</span></div>
     </div>
-    <div style={{ background: "#FFFFFF", border: "1px solid #E2E4DA", borderRadius: "calc(22*var(--u))", padding: "calc(22*var(--u))", display: "flex", flexDirection: "column", gap: "calc(18*var(--u))" }}>
-    <div><div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}><p style={{ margin: "0", fontWeight: "600" }}>One-time revenue</p><p className="disp" style={{ fontSize: "calc(32*var(--u))", fontWeight: "700", fontVariantNumeric: "tabular-nums" }}>{oneTime}</p></div><div style={{ height: "calc(12*var(--u))", borderRadius: "calc(999*var(--u))", background: "#F4F5EF", marginTop: "calc(10*var(--u))", overflow: "hidden" }}><div className="fillbar" style={{ height: "calc(12*var(--u))", borderRadius: "calc(999*var(--u))", background: "#C9F24D", width: oneW }}></div></div></div>
-    <div><div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}><p style={{ margin: "0", fontWeight: "600" }}>New recurring revenue</p><p className="disp" style={{ fontSize: "calc(32*var(--u))", fontWeight: "700", fontVariantNumeric: "tabular-nums" }}>{recurring}<span style={{ fontSize: "calc(16*var(--u))" }}>/mo</span></p></div><div style={{ height: "calc(12*var(--u))", borderRadius: "calc(999*var(--u))", background: "#F4F5EF", marginTop: "calc(10*var(--u))", overflow: "hidden" }}><div className="fillbar" style={{ height: "calc(12*var(--u))", borderRadius: "calc(999*var(--u))", background: "#7B2FF7", width: recW }}></div></div></div>
+    <div style={{ background: "#FFFFFF", border: "1px solid #DDE5EA", borderRadius: "calc(22*var(--u))", padding: "calc(22*var(--u))", display: "flex", flexDirection: "column", gap: "calc(18*var(--u))" }}>
+    <div><div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}><p style={{ margin: "0", fontWeight: "600" }}>One-time revenue</p><p className="disp" style={{ fontSize: "calc(32*var(--u))", fontWeight: "700", fontVariantNumeric: "tabular-nums" }}>{oneTime}</p></div><div style={{ height: "calc(12*var(--u))", borderRadius: "calc(999*var(--u))", background: "#F3F7FA", marginTop: "calc(10*var(--u))", overflow: "hidden" }}><div className="fillbar" style={{ height: "calc(12*var(--u))", borderRadius: "calc(999*var(--u))", background: "#5CE1FF", width: oneW }}></div></div></div>
+    <div><div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}><p style={{ margin: "0", fontWeight: "600" }}>New recurring revenue</p><p className="disp" style={{ fontSize: "calc(32*var(--u))", fontWeight: "700", fontVariantNumeric: "tabular-nums" }}>{recurring}<span style={{ fontSize: "calc(16*var(--u))" }}>/mo</span></p></div><div style={{ height: "calc(12*var(--u))", borderRadius: "calc(999*var(--u))", background: "#F3F7FA", marginTop: "calc(10*var(--u))", overflow: "hidden" }}><div className="fillbar" style={{ height: "calc(12*var(--u))", borderRadius: "calc(999*var(--u))", background: "#7B2FF7", width: recW }}></div></div></div>
     <p className="mono" style={{ margin: "0", fontSize: "calc(12*var(--u))", color: "#545866" }}>Paid media spend: $0</p>
     </div>
     </div>
@@ -156,7 +156,7 @@ export default function CaseStudyPage() {
     </div>
     </section>
 
-    <section style={{ padding: "calc(104*var(--u)) 0", background: "#EEF5DA" }}>
+    <section style={{ padding: "calc(104*var(--u)) 0", background: "#E1F7FF" }}>
     <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: "calc(48*var(--u))", alignItems: "center" }}>
     <div className="rv" style={{ flex: "1 1 calc(420*var(--u))", minWidth: "0", display: "flex", flexDirection: "column", gap: "calc(18*var(--u))" }}>
     <p className="eyebrow" style={{ color: "#7B2FF7" }}>The starting point</p>
@@ -164,10 +164,10 @@ export default function CaseStudyPage() {
     <p style={{ margin: "0", fontSize: "calc(18*var(--u))", lineHeight: "1.6", color: "#4A4E5A" }}>A global health nonprofit had no prospect list, no CRM structure, no outreach process and no organised view of institutional funding. Its existing relationships were inherited, not the result of a repeatable system.</p>
     </div>
     <div style={{ flex: "1 1 calc(420*var(--u))", minWidth: "0", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "calc(12*var(--u))" }}>
-    <div className="rv" style={{ background: "#FFFFFF", borderRadius: "calc(20*var(--u))", padding: "calc(22*var(--u))", border: "1px solid #D5E2B0" }}><p className="mono" style={{ margin: "0", fontSize: "calc(12*var(--u))", color: "#545866" }}>Before</p><p className="disp" style={{ fontSize: "calc(22*var(--u))", fontWeight: "700", marginTop: "calc(8*var(--u))", textDecoration: "line-through", textDecorationColor: "#7B2FF7", textDecorationThickness: "calc(3*var(--u))" }}>Prospect list</p></div>
-    <div className="rv" style={{ background: "#FFFFFF", borderRadius: "calc(20*var(--u))", padding: "calc(22*var(--u))", border: "1px solid #D5E2B0" }}><p className="mono" style={{ margin: "0", fontSize: "calc(12*var(--u))", color: "#545866" }}>Before</p><p className="disp" style={{ fontSize: "calc(22*var(--u))", fontWeight: "700", marginTop: "calc(8*var(--u))", textDecoration: "line-through", textDecorationColor: "#7B2FF7", textDecorationThickness: "calc(3*var(--u))" }}>CRM structure</p></div>
-    <div className="rv" style={{ background: "#FFFFFF", borderRadius: "calc(20*var(--u))", padding: "calc(22*var(--u))", border: "1px solid #D5E2B0" }}><p className="mono" style={{ margin: "0", fontSize: "calc(12*var(--u))", color: "#545866" }}>Before</p><p className="disp" style={{ fontSize: "calc(22*var(--u))", fontWeight: "700", marginTop: "calc(8*var(--u))", textDecoration: "line-through", textDecorationColor: "#7B2FF7", textDecorationThickness: "calc(3*var(--u))" }}>Outreach process</p></div>
-    <div className="rv" style={{ background: "#FFFFFF", borderRadius: "calc(20*var(--u))", padding: "calc(22*var(--u))", border: "1px solid #D5E2B0" }}><p className="mono" style={{ margin: "0", fontSize: "calc(12*var(--u))", color: "#545866" }}>Before</p><p className="disp" style={{ fontSize: "calc(22*var(--u))", fontWeight: "700", marginTop: "calc(8*var(--u))", textDecoration: "line-through", textDecorationColor: "#7B2FF7", textDecorationThickness: "calc(3*var(--u))" }}>View of funding</p></div>
+    <div className="rv" style={{ background: "#FFFFFF", borderRadius: "calc(20*var(--u))", padding: "calc(22*var(--u))", border: "1px solid #BCE6F5" }}><p className="mono" style={{ margin: "0", fontSize: "calc(12*var(--u))", color: "#545866" }}>Before</p><p className="disp" style={{ fontSize: "calc(22*var(--u))", fontWeight: "700", marginTop: "calc(8*var(--u))", textDecoration: "line-through", textDecorationColor: "#7B2FF7", textDecorationThickness: "calc(3*var(--u))" }}>Prospect list</p></div>
+    <div className="rv" style={{ background: "#FFFFFF", borderRadius: "calc(20*var(--u))", padding: "calc(22*var(--u))", border: "1px solid #BCE6F5" }}><p className="mono" style={{ margin: "0", fontSize: "calc(12*var(--u))", color: "#545866" }}>Before</p><p className="disp" style={{ fontSize: "calc(22*var(--u))", fontWeight: "700", marginTop: "calc(8*var(--u))", textDecoration: "line-through", textDecorationColor: "#7B2FF7", textDecorationThickness: "calc(3*var(--u))" }}>CRM structure</p></div>
+    <div className="rv" style={{ background: "#FFFFFF", borderRadius: "calc(20*var(--u))", padding: "calc(22*var(--u))", border: "1px solid #BCE6F5" }}><p className="mono" style={{ margin: "0", fontSize: "calc(12*var(--u))", color: "#545866" }}>Before</p><p className="disp" style={{ fontSize: "calc(22*var(--u))", fontWeight: "700", marginTop: "calc(8*var(--u))", textDecoration: "line-through", textDecorationColor: "#7B2FF7", textDecorationThickness: "calc(3*var(--u))" }}>Outreach process</p></div>
+    <div className="rv" style={{ background: "#FFFFFF", borderRadius: "calc(20*var(--u))", padding: "calc(22*var(--u))", border: "1px solid #BCE6F5" }}><p className="mono" style={{ margin: "0", fontSize: "calc(12*var(--u))", color: "#545866" }}>Before</p><p className="disp" style={{ fontSize: "calc(22*var(--u))", fontWeight: "700", marginTop: "calc(8*var(--u))", textDecoration: "line-through", textDecorationColor: "#7B2FF7", textDecorationThickness: "calc(3*var(--u))" }}>View of funding</p></div>
     </div>
     </div>
     </section>
@@ -177,7 +177,7 @@ export default function CaseStudyPage() {
     <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "calc(14*var(--u))", maxWidth: "calc(820*var(--u))" }}><p className="eyebrow" style={{ color: "#7B2FF7" }}>What we did</p><h2 className="disp" style={{ fontSize: "clamp(calc(36*var(--u)), 4.3vw, calc(58*var(--u)))", fontWeight: "700", lineHeight: "1.04" }}>Four steps, <span className="ser">one pipeline.</span></h2></div>
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(calc(260*var(--u)), 100%), 1fr))", gap: "calc(16*var(--u))" }}>
     {(did).map((d, d_i) => (<Fragment key={d_i}>
-    <div className="rv" style={{ background: d.bg, color: d.fg, border: "1px solid #E2E4DA", borderRadius: "calc(24*var(--u))", padding: "calc(26*var(--u))", display: "flex", flexDirection: "column", gap: "calc(14*var(--u))", minHeight: "calc(280*var(--u))", boxSizing: "border-box" }}>
+    <div className="rv" style={{ background: d.bg, color: d.fg, border: "1px solid #DDE5EA", borderRadius: "calc(24*var(--u))", padding: "calc(26*var(--u))", display: "flex", flexDirection: "column", gap: "calc(14*var(--u))", minHeight: "calc(280*var(--u))", boxSizing: "border-box" }}>
     <span className="ser" style={{ fontSize: "calc(52*var(--u))", lineHeight: "0.8" }}>{d.n}</span>
     <p className="disp" style={{ fontSize: "calc(26*var(--u))", fontWeight: "700" }}>{d.t}</p>
     <p style={{ margin: "0", fontSize: "calc(15*var(--u))", lineHeight: "1.6" }}>{d.d}</p>
@@ -187,12 +187,12 @@ export default function CaseStudyPage() {
     </div>
     </section>
 
-    <section style={{ padding: "calc(104*var(--u)) 0", background: "#F4F5EF" }}>
+    <section style={{ padding: "calc(104*var(--u)) 0", background: "#F3F7FA" }}>
     <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: "calc(48*var(--u))" }}>
     <div className="rv" style={{ flex: "1 1 calc(360*var(--u))", minWidth: "0", display: "flex", flexDirection: "column", gap: "calc(16*var(--u))" }}><p className="eyebrow" style={{ color: "#7B2FF7" }}>The results, in 12 weeks</p><h2 className="disp" style={{ fontSize: "clamp(calc(36*var(--u)), 4.3vw, calc(58*var(--u)))", fontWeight: "700", lineHeight: "1.04" }}>Built from zero, <span className="ser">measured in revenue.</span></h2><p style={{ margin: "0", fontSize: "calc(17*var(--u))", lineHeight: "1.6", color: "#4A4E5A" }}>We can build a full pipeline where none existed, get meetings with large organisations, and tie the work to revenue. The same four steps are how we work with B2B companies.</p></div>
-    <div style={{ flex: "1.3 1 calc(520*var(--u))", minWidth: "0", background: "#FFFFFF", border: "1px solid #E2E4DA", borderRadius: "calc(24*var(--u))", overflow: "hidden" }}>
+    <div style={{ flex: "1.3 1 calc(520*var(--u))", minWidth: "0", background: "#FFFFFF", border: "1px solid #DDE5EA", borderRadius: "calc(24*var(--u))", overflow: "hidden" }}>
     {(results).map((r, r_i) => (<Fragment key={r_i}>
-    <div className="rv" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "calc(8*var(--u)) calc(24*var(--u))", padding: "calc(20*var(--u)) calc(24*var(--u))", borderBottom: "1px solid #E8EAE2" }}><span style={{ fontSize: "calc(16*var(--u))", color: "#3A3E4A", flex: "1 1 calc(260*var(--u))" }}>{r.l}</span><span className="disp" style={{ fontSize: "calc(26*var(--u))", fontWeight: "700", textAlign: "right" }}>{r.v}</span></div>
+    <div className="rv" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "calc(8*var(--u)) calc(24*var(--u))", padding: "calc(20*var(--u)) calc(24*var(--u))", borderBottom: "1px solid #E6ECF0" }}><span style={{ fontSize: "calc(16*var(--u))", color: "#3A3E4A", flex: "1 1 calc(260*var(--u))" }}>{r.l}</span><span className="disp" style={{ fontSize: "calc(26*var(--u))", fontWeight: "700", textAlign: "right" }}>{r.v}</span></div>
     </Fragment>))}
     </div>
     </div>
@@ -202,7 +202,7 @@ export default function CaseStudyPage() {
     <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: "calc(28*var(--u))" }}>
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(calc(260*var(--u)), 100%), 1fr))", gap: "calc(16*var(--u))" }}>
     <div className="rv" style={{ borderTop: "calc(3*var(--u)) solid #7B2FF7", paddingTop: "calc(18*var(--u))" }}><p className="ser" style={{ fontSize: "calc(32*var(--u))", margin: "0", lineHeight: "1.15" }}>13 partnerships in 12 weeks, including Fortune 500 companies</p></div>
-    <div className="rv" style={{ borderTop: "calc(3*var(--u)) solid #C9F24D", paddingTop: "calc(18*var(--u))" }}><p className="ser" style={{ fontSize: "calc(32*var(--u))", margin: "0", lineHeight: "1.15" }}>Started with no list and no process</p></div>
+    <div className="rv" style={{ borderTop: "calc(3*var(--u)) solid #5CE1FF", paddingTop: "calc(18*var(--u))" }}><p className="ser" style={{ fontSize: "calc(32*var(--u))", margin: "0", lineHeight: "1.15" }}>Started with no list and no process</p></div>
     <div className="rv" style={{ borderTop: "calc(3*var(--u)) solid #11131F", paddingTop: "calc(18*var(--u))" }}><p className="ser" style={{ fontSize: "calc(32*var(--u))", margin: "0", lineHeight: "1.15" }}>No paid ads</p></div>
     </div>
     <p style={{ margin: "0", fontSize: "calc(13*var(--u))", lineHeight: "1.5", color: "#545866", maxWidth: "calc(820*var(--u))" }}>This client was a nonprofit, and revenue came from donations and partnerships rather than product sales. Results vary by business and are not guaranteed.</p>
@@ -211,14 +211,14 @@ export default function CaseStudyPage() {
 
     <section style={{ padding: "0 0 calc(104*var(--u))", background: "#FFFFFF" }}>
     <div className="wrap">
-    <div className="rv" style={{ background: "#C9F24D", borderRadius: "calc(36*var(--u))", padding: "clamp(calc(36*var(--u)), 5vw, calc(72*var(--u)))", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "calc(28*var(--u))" }}>
+    <div className="rv" style={{ background: "#5CE1FF", borderRadius: "calc(36*var(--u))", padding: "clamp(calc(36*var(--u)), 5vw, calc(72*var(--u)))", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "calc(28*var(--u))" }}>
     <div style={{ maxWidth: "calc(640*var(--u))", display: "flex", flexDirection: "column", gap: "calc(14*var(--u))" }}><h2 className="disp" style={{ fontSize: "clamp(calc(38*var(--u)), 4.8vw, calc(68*var(--u)))", fontWeight: "700", lineHeight: "1" }}>Starting from zero? <span className="ser">So did they.</span></h2><p style={{ margin: "0", fontSize: "calc(18*var(--u))", lineHeight: "1.55" }}>Start with a free pipeline review. We look at who you should be targeting, how your outreach comes across, and where the quickest wins are.</p></div>
     <a href="/#review" className="btn" style={{ background: "#7B2FF7", color: "#FFFFFF", minHeight: "calc(56*var(--u))", padding: "0 calc(30*var(--u))", fontSize: "calc(16*var(--u))" }}>Get your free pipeline review</a>
     </div>
     </div>
     </section>
 
-    <footer style={{ background: "#F4F5EF", borderTop: "1px solid #E2E4DA" }}>
+    <footer style={{ background: "#F3F7FA", borderTop: "1px solid #DDE5EA" }}>
     <div className="wrap" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "calc(12*var(--u))", paddingTop: "calc(28*var(--u))", paddingBottom: "calc(28*var(--u))", fontSize: "calc(14*var(--u))", color: "#545866" }}>
     <span>© 2026 FuelMails</span>
     <SocialLinks />

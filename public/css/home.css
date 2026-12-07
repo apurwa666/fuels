@@ -40,7 +40,7 @@
 @keyframes pop{from{opacity:0;translate:0 calc(18*var(--u))}}
 @keyframes hx{to{opacity:0;translate:0 calc(-90*var(--u));scale:.97}}
 @keyframes hxc{to{translate:0 calc(-170*var(--u));rotate:-2deg}}
-@keyframes wd{from{color:#B9C79A}to{color:#11131F}}
+@keyframes wd{from{color:#9DB7C4}to{color:#11131F}}
 @keyframes slide{to{translate:calc(-100% + min(100vw, calc(1240*var(--u))) - calc(64*var(--u))) 0}}
 @keyframes travel{from{left:0%}to{left:100%}}
 @keyframes shr{to{scale:.45;opacity:.3;translate:0 calc(-24*var(--u))}}
@@ -151,3 +151,15 @@
 .fm-home *{animation:none!important;transition:none!important}
 .fm-home .sweep{background-size:100% 100%!important}
 }
+/* Results dropdown in the navbar */
+.fm-home .navdd{position:relative;display:flex}
+.fm-home .navdd>a{display:inline-flex;align-items:center;gap:calc(6*var(--u))}
+.fm-home .navdd>a svg{transition:transform .25s}
+.fm-home .navdd:hover>a svg,.fm-home .navdd:focus-within>a svg{transform:rotate(180deg)}
+.fm-home .navdd-menu{position:absolute;top:100%;right:0;padding-top:calc(12*var(--u));opacity:0;visibility:hidden;transform:translateY(calc(-6*var(--u)));transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;z-index:5}
+.fm-home .navdd:hover .navdd-menu,.fm-home .navdd:focus-within .navdd-menu{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.fm-home .navdd-panel{display:flex;flex-direction:column;gap:2px;width:calc(290*var(--u));padding:calc(8*var(--u));box-sizing:border-box;background:#FFFFFF;border:1px solid rgba(17,19,31,.08);border-radius:calc(20*var(--u));box-shadow:0 calc(18*var(--u)) calc(48*var(--u)) rgba(17,19,31,.16)}
+.fm-home .lgnav .navdd-panel a{display:flex;flex-direction:column;gap:calc(3*var(--u));padding:calc(12*var(--u)) calc(14*var(--u));border-radius:calc(14*var(--u));color:#11131F}
+.fm-home .lgnav .navdd-panel a:hover,.fm-home .lgnav .navdd-panel a:focus-visible{background:#F3F7FA;box-shadow:none}
+.fm-home .navdd-t{display:inline-flex;align-items:center;gap:calc(6*var(--u));font-weight:600}
+.fm-home .navdd-d{font-size:calc(13*var(--u));font-weight:400;color:#545866}

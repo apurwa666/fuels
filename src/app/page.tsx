@@ -9,7 +9,7 @@ type HomeState = { slide?: number; mode?: 'gaps' | 'owned'; stage?: number; menu
 // emails every booking there). Change availability in Google Calendar, not here.
 const BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Z2AUzLJyTCBkeEzL4Ze2liSS7uBrG1LrQsBHommJ9KMjsLvIuYcUlK5zDgJ76NOt_aS0HGFNl?gv=true';
 
-const accent = '#C9F24D';
+const accent = '#5CE1FF';
 const blue = '#7B2FF7';
 
 export default function HomePage() {
@@ -60,7 +60,7 @@ export default function HomePage() {
     { s: 'Revenue', t: 'Every closed deal is traced back to the first message that started it.' },
   ];
   const services = [
-    { n: '01', t: 'Growth marketing', d: 'Targeted demand programs, content and campaigns that bring in-market accounts to you and feed qualified leads into the pipeline.', m: 'Qualified leads created, cost per qualified lead, pipeline value sourced, closed revenue by campaign', cta: 'Review my growth marketing', bg: '#F1F3EC', fg: '#11131F', rule: 'rgba(17,19,31,0.15)', top: 'calc(96*var(--u))' },
+    { n: '01', t: 'Growth marketing', d: 'Targeted demand programs, content and campaigns that bring in-market accounts to you and feed qualified leads into the pipeline.', m: 'Qualified leads created, cost per qualified lead, pipeline value sourced, closed revenue by campaign', cta: 'Review my growth marketing', bg: '#EEF3F7', fg: '#11131F', rule: 'rgba(17,19,31,0.15)', top: 'calc(96*var(--u))' },
     { n: '02', t: 'Growth hacking', d: 'Fast, structured experiments on targeting, messaging, channels and offers. We keep what lifts pipeline and cut what does not, and log every result.', m: 'Lift in stage conversion, positive reply rate, meetings per 100 prospects, revenue per winning play', cta: 'See my highest-impact experiments', bg: accent, fg: '#11131F', rule: 'rgba(17,19,31,0.2)', top: 'calc(120*var(--u))' },
     { n: '03', t: 'Business development', d: 'Outbound, partnerships and relationship-led sales that turn conversations into meetings, opportunities and signed deals.', m: 'Sales-ready leads, opportunities opened, partnerships signed, closed-won revenue', cta: 'Talk through my pipeline', bg: blue, fg: '#FFFFFF', rule: 'rgba(255,255,255,0.3)', top: 'calc(144*var(--u))' }
   ];
@@ -105,7 +105,7 @@ export default function HomePage() {
     ['Measure and optimise', 'Each month we read the funnel, run structured experiments and move effort to what produces revenue.'],
     ['Scale', 'Once a play is proven, we add volume, segments, channels or markets, and update the documentation.']
   ];
-  const process = pd.map((p, i) => ({ n: '0' + (i + 1), t: p[0], d: p[1], bg: i === 0 ? accent : (i === 7 ? blue : (i % 2 ? '#FFFFFF' : '#F7FBEA')), fg: i === 7 ? '#FFFFFF' : '#11131F' }));
+  const process = pd.map((p, i) => ({ n: '0' + (i + 1), t: p[0], d: p[1], bg: i === 0 ? accent : (i === 7 ? blue : (i % 2 ? '#FFFFFF' : '#F3FBFF')), fg: i === 7 ? '#FFFFFF' : '#11131F' }));
   const faq = [
     { q: 'What is the difference between growth marketing, growth hacking and business development?', a: 'Growth marketing builds the programs that bring qualified buyers in. Growth hacking runs structured experiments to find what works fastest. Business development opens conversations and moves them to meetings, deals and partnerships. We run all three as one system, aimed at revenue.' },
     { q: 'Do you only book meetings?', a: 'No. A booked meeting is one stage. We own the pipeline from lead generation through qualification, meetings and opportunities to closed revenue, and we report on every stage.' },
@@ -145,7 +145,15 @@ export default function HomePage() {
     <a href="#services">Services</a>
     <a href="#revenue">Revenue and Reporting</a>
     <a href="#process">How We Work</a>
-    <a href="#results">Results</a>
+    <div className="navdd">
+    <a href="#results" aria-haspopup="true">Results<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+    <div className="navdd-menu">
+    <div className="navdd-panel">
+    <a href="#results"><span className="navdd-t">Results on this page</span><span className="navdd-d">The case study highlights, as you scroll</span></a>
+    <a href="/case-study" target="_blank" rel="noopener noreferrer"><span className="navdd-t">Read the full case study<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span className="navdd-d">Every number, step and result in one page</span></a>
+    </div>
+    </div>
+    </div>
     </nav>
     <a href="#review" className="btn hdr-cta" style={{ position: "relative", background: blue, color: "#FFFFFF", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.35)" }}>Free Pipeline Review</a>
     <button type="button" className={`menu-btn${menuOpen ? ' open' : ''}`} onClick={toggleMenu} aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'}><span></span><span></span></button>
@@ -153,7 +161,8 @@ export default function HomePage() {
     {[['#pipeline', 'The Pipeline'], ['#services', 'Services'], ['#revenue', 'Revenue and Reporting'], ['#process', 'How We Work'], ['#results', 'Results']].map(([href, label], i) => (
     <a key={href} href={href} onClick={closeMenu} tabIndex={menuOpen ? 0 : -1} style={{ '--i': i } as CSSProperties}>{label}</a>
     ))}
-    <a href="#review" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1} className="btn" style={{ '--i': 5, background: blue, color: "#FFFFFF", justifyContent: "center" } as CSSProperties}>Free Pipeline Review</a>
+    <a href="/case-study" target="_blank" rel="noopener noreferrer" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1} style={{ '--i': 5 } as CSSProperties}>Full Case Study</a>
+    <a href="#review" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1} className="btn" style={{ '--i': 6, background: blue, color: "#FFFFFF", justifyContent: "center" } as CSSProperties}>Free Pipeline Review</a>
     </div>
     <div style={{ position: "absolute", left: "calc(28*var(--u))", right: "calc(28*var(--u))", bottom: "0", height: "2px", borderRadius: "2px", overflow: "hidden" }} aria-hidden="true"><div className="prog" style={{ height: "2px", background: blue }}></div></div>
     </div>
@@ -162,7 +171,7 @@ export default function HomePage() {
     <section id="top" style={{ padding: "calc(72*var(--u)) 0 calc(104*var(--u))", background: "#FFFFFF" }}>
     <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: "calc(56*var(--u))", alignItems: "center" }}>
     <div className="hx" style={{ flex: "1 1 calc(520*var(--u))", minWidth: "0", display: "flex", flexDirection: "column", gap: "calc(26*var(--u))" }}>
-    <p className="eyebrow up" style={{ display: "inline-flex", alignSelf: "flex-start", alignItems: "center", gap: "calc(8*var(--u))", padding: "calc(8*var(--u)) calc(14*var(--u))", borderRadius: "calc(999*var(--u))", background: "#EFF6D9", color: "#3A3E4A" }}><span style={{ width: "calc(8*var(--u))", height: "calc(8*var(--u))", borderRadius: "50%", background: blue }}></span>Growth marketing · Growth hacking · Business development</p>
+    <p className="eyebrow up" style={{ display: "inline-flex", alignSelf: "flex-start", alignItems: "center", gap: "calc(8*var(--u))", padding: "calc(8*var(--u)) calc(14*var(--u))", borderRadius: "calc(999*var(--u))", background: "#E1F7FF", color: "#3A3E4A" }}><span style={{ width: "calc(8*var(--u))", height: "calc(8*var(--u))", borderRadius: "50%", background: blue }}></span>Growth marketing · Growth hacking · Business development</p>
     <h1 className="disp" style={{ fontSize: "clamp(calc(52*var(--u)), 7vw, calc(100*var(--u)))", lineHeight: "0.96", fontWeight: "700" }}><span className="ln"><span style={{ animationDelay: "0.1s" }}>Fueling your</span></span><span className="ln"><span style={{ animationDelay: "0.25s" }}><span className="sweep" style={{ display: "inline-block", lineHeight: "1", background: `linear-gradient(${accent}, ${accent}) left / 0% 100% no-repeat`, padding: "0.06em 0.16em 0.16em", borderRadius: "0.18em" }}>growth.</span></span></span></h1>
     <p className="ser up" style={{ fontSize: "calc(34*var(--u))", margin: "0", animationDelay: "0.4s" }}>Leads in. Revenue out.</p>
     <p className="up" style={{ fontSize: "calc(19*var(--u))", lineHeight: "1.55", color: "#4A4E5A", margin: "0", maxWidth: "calc(560*var(--u))", animationDelay: "0.5s" }}>We build and run your B2B pipeline end to end, from lead generation and first touch to closed deals. One team, accountable for revenue rather than activity.</p>
@@ -201,7 +210,7 @@ export default function HomePage() {
     </div>
     </section>
 
-    <section id="problem" style={{ background: "#EEF5DA", color: "#11131F", padding: "calc(112*var(--u)) 0" }}>
+    <section id="problem" style={{ background: "#E1F7FF", color: "#11131F", padding: "calc(112*var(--u)) 0" }}>
     <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: "calc(56*var(--u))", alignItems: "center" }}>
     <div style={{ flex: "1 1 calc(500*var(--u))", minWidth: "0", display: "flex", flexDirection: "column", gap: "calc(28*var(--u))" }}>
     <p className="eyebrow rv" style={{ color: blue }}>The problem</p>
@@ -214,14 +223,14 @@ export default function HomePage() {
     <button type="button" className="tab" onClick={showGaps} aria-pressed={isGaps} style={{ padding: "calc(10*var(--u)) calc(18*var(--u))", minHeight: "calc(44*var(--u))", borderRadius: "calc(999*var(--u))", fontWeight: "600", fontSize: "calc(14*var(--u))", background: gapBg, color: gapFg }}>The usual setup</button>
     <button type="button" className="tab" onClick={showOwned} aria-pressed={isOwned} style={{ padding: "calc(10*var(--u)) calc(18*var(--u))", minHeight: "calc(44*var(--u))", borderRadius: "calc(999*var(--u))", fontWeight: "600", fontSize: "calc(14*var(--u))", background: ownBg, color: ownFg }}>With FuelMails</button>
     </div>
-    <div className="panel gap-card" key={mode} style={{ border: "1px solid #D5E2B0", borderRadius: "calc(24*var(--u))", padding: "calc(24*var(--u))", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "calc(14*var(--u))", background: "#FFFFFF" }}>
+    <div className="panel gap-card" key={mode} style={{ border: "1px solid #BCE6F5", borderRadius: "calc(24*var(--u))", padding: "calc(24*var(--u))", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "calc(14*var(--u))", background: "#FFFFFF" }}>
     <h3 className="disp" style={{ margin: "0 0 calc(4*var(--u))", fontSize: "clamp(calc(22*var(--u)), 2vw, calc(26*var(--u)))", lineHeight: "1.15", fontWeight: "700" }}>
     {isGaps ? (<Fragment>Pieces everywhere. <span className="ser" style={{ color: blue, fontWeight: "400" }}>Nobody in charge.</span></Fragment>) : (<Fragment>One team. Every stage. <span className="ser" style={{ color: blue, fontWeight: "400" }}>Tied to revenue.</span></Fragment>)}
     </h3>
     <ol style={{ listStyle: "none", margin: "0", padding: "0", display: "flex", flexDirection: "column" }}>
-    {(isGaps ? gapRows : ownedRows).map((r, r_i) => (<li key={r.s} className="gap-row" style={{ animationDelay: `${0.08 + r_i * 0.07}s`, display: "grid", gridTemplateColumns: "calc(20*var(--u)) calc(104*var(--u)) minmax(0, 1fr)", alignItems: "start", gap: "calc(12*var(--u))", padding: "calc(12*var(--u)) 0", borderTop: r_i ? "1px solid #E7EED3" : "0" }}>
+    {(isGaps ? gapRows : ownedRows).map((r, r_i) => (<li key={r.s} className="gap-row" style={{ animationDelay: `${0.08 + r_i * 0.07}s`, display: "grid", gridTemplateColumns: "calc(20*var(--u)) calc(104*var(--u)) minmax(0, 1fr)", alignItems: "start", gap: "calc(12*var(--u))", padding: "calc(12*var(--u)) 0", borderTop: r_i ? "1px solid #D3EEF9" : "0" }}>
     {isGaps
-      ? (<span aria-hidden="true" style={{ width: "calc(14*var(--u))", height: "calc(14*var(--u))", marginTop: "calc(3*var(--u))", borderRadius: "50%", border: "2px dashed #B9C59A", boxSizing: "border-box" }}></span>)
+      ? (<span aria-hidden="true" style={{ width: "calc(14*var(--u))", height: "calc(14*var(--u))", marginTop: "calc(3*var(--u))", borderRadius: "50%", border: "2px dashed #9DB7C4", boxSizing: "border-box" }}></span>)
       : (<span aria-hidden="true" style={{ width: "calc(18*var(--u))", height: "calc(18*var(--u))", marginTop: "1px", borderRadius: "50%", background: accent, display: "grid", placeItems: "center" }}><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#11131F" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"></path></svg></span>)}
     <span className="mono gap-stage" style={{ fontSize: "calc(12*var(--u))", lineHeight: "1.6", color: isGaps ? "#545866" : blue, fontWeight: "600" }}>{r.s}</span>
     <span className="gap-text" style={{ fontSize: "calc(15*var(--u))", lineHeight: "1.5", color: isGaps ? "#4A4E5A" : "#11131F" }}>{r.t}</span>
@@ -259,7 +268,7 @@ export default function HomePage() {
     </div>
     </section>
 
-    <section id="pipeline" className="pin" style={{ background: "#F4F5EF" }}>
+    <section id="pipeline" className="pin" style={{ background: "#F3F7FA" }}>
     <div className="pin-stick" style={{ padding: "calc(112*var(--u)) 0 calc(64*var(--u))", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", gap: "calc(22*var(--u))", overflow: "hidden" }}>
     <div className="wrap" style={{ width: "100%", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "calc(24*var(--u))" }}>
     <div style={{ display: "flex", flexDirection: "column", gap: "calc(10*var(--u))", maxWidth: "calc(920*var(--u))" }}>
@@ -269,7 +278,7 @@ export default function HomePage() {
     </div>
     <a href="#stages" className="btn" style={{ border: "1.5px solid #11131F" }}>See every stage</a>
     </div>
-    <div className="wrap" style={{ width: "100%" }} aria-hidden="true"><div style={{ position: "relative", height: "calc(18*var(--u))" }}><div style={{ position: "absolute", left: "0", right: "0", top: "calc(8*var(--u))", height: "2px", background: "#E2E4DA" }}><div className="rail" style={{ height: "2px", background: blue }}></div></div><span className="spk" style={{ position: "absolute", top: "1px", left: "0", marginLeft: "calc(-8*var(--u))", width: "calc(16*var(--u))", height: "calc(16*var(--u))", borderRadius: "50%", background: accent, boxShadow: "0 0 0 calc(5*var(--u)) rgba(123,47,247,0.15)" }}></span></div></div>
+    <div className="wrap" style={{ width: "100%" }} aria-hidden="true"><div style={{ position: "relative", height: "calc(18*var(--u))" }}><div style={{ position: "absolute", left: "0", right: "0", top: "calc(8*var(--u))", height: "2px", background: "#DDE5EA" }}><div className="rail" style={{ height: "2px", background: blue }}></div></div><span className="spk" style={{ position: "absolute", top: "1px", left: "0", marginLeft: "calc(-8*var(--u))", width: "calc(16*var(--u))", height: "calc(16*var(--u))", borderRadius: "50%", background: accent, boxShadow: "0 0 0 calc(5*var(--u)) rgba(123,47,247,0.15)" }}></span></div></div>
     <div className="wrap" style={{ width: "100%" }}>
     <div className="pin-track" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(calc(200*var(--u)), 100%), 1fr))", gap: "calc(16*var(--u))" }}>
     {(stages).map((s, s_i) => (<Fragment key={s_i}>
@@ -285,7 +294,7 @@ export default function HomePage() {
     </div>
     </section>
 
-    <section id="stages" style={{ background: "#EEF5DA", padding: "calc(112*var(--u)) 0" }}>
+    <section id="stages" style={{ background: "#E1F7FF", padding: "calc(112*var(--u)) 0" }}>
     <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: "calc(40*var(--u))" }}>
     <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "calc(24*var(--u))" }}>
     <div style={{ display: "flex", flexDirection: "column", gap: "calc(14*var(--u))", maxWidth: "calc(760*var(--u))" }}>
@@ -302,7 +311,7 @@ export default function HomePage() {
     </button>
     </Fragment>))}
     </div>
-    <div role="tabpanel" className="stage-panel" style={{ flex: "2 1 calc(560*var(--u))", minWidth: "0", background: "#FFFFFF", borderRadius: "calc(28*var(--u))", overflow: "hidden", border: "1px solid #E2E4DA", display: "flex", flexDirection: "column" }}>
+    <div role="tabpanel" className="stage-panel" style={{ flex: "2 1 calc(560*var(--u))", minWidth: "0", background: "#FFFFFF", borderRadius: "calc(28*var(--u))", overflow: "hidden", border: "1px solid #DDE5EA", display: "flex", flexDirection: "column" }}>
     <div key={si} className="panel" style={{ padding: "calc(36*var(--u))", display: "flex", flexDirection: "column", gap: "calc(16*var(--u))", flex: "1" }}>
     <p className="mono" style={{ margin: "0", fontSize: "calc(13*var(--u))", color: blue }}>Stage {cur.n} / 09</p>
     <p className="disp" style={{ fontSize: "clamp(calc(36*var(--u)), 4vw, calc(56*var(--u)))", fontWeight: "700", lineHeight: "1" }}>{cur.name}</p>
@@ -346,7 +355,7 @@ export default function HomePage() {
     </div>
     <div style={{ flex: "1 1 calc(500*var(--u))", minWidth: "0", border: "1.5px solid #11131F", borderRadius: "calc(26*var(--u))", overflow: "hidden" }}>
     {(layers).map((r, r_i) => (<Fragment key={r_i}>
-    <div className="rv layer-row" style={{ display: "flex", gap: "calc(18*var(--u))", padding: "calc(22*var(--u)) calc(26*var(--u))", borderBottom: "1px solid #E2E4DA", background: r.bg, color: r.fg }}>
+    <div className="rv layer-row" style={{ display: "flex", gap: "calc(18*var(--u))", padding: "calc(22*var(--u)) calc(26*var(--u))", borderBottom: "1px solid #DDE5EA", background: r.bg, color: r.fg }}>
     <span className="disp" style={{ fontSize: "calc(22*var(--u))", fontWeight: "700", minWidth: "calc(124*var(--u))" }}>{r.t}</span>
     <div style={{ display: "flex", flexDirection: "column", gap: "calc(4*var(--u))" }}><span style={{ fontSize: "calc(15*var(--u))", fontWeight: "600" }}>{r.d}</span><span style={{ fontSize: "calc(14*var(--u))", lineHeight: "1.5", opacity: "0.8" }}>{r.e}</span></div>
     </div>
@@ -355,7 +364,7 @@ export default function HomePage() {
     </div>
     </section>
 
-    <section id="documented" style={{ padding: "calc(112*var(--u)) 0", background: "#F4F5EF", color: "#11131F" }}>
+    <section id="documented" style={{ padding: "calc(112*var(--u)) 0", background: "#F3F7FA", color: "#11131F" }}>
     <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: "calc(52*var(--u))" }}>
     <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "calc(24*var(--u))" }}>
     <div style={{ display: "flex", flexDirection: "column", gap: "calc(14*var(--u))", maxWidth: "calc(720*var(--u))" }}>
@@ -366,7 +375,7 @@ export default function HomePage() {
     </div>
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(calc(240*var(--u)), 100%), 1fr))", gap: "calc(16*var(--u))" }}>
     {(docs).map((d, d_i) => (<Fragment key={d_i}>
-    <div className="fan lift" style={{ '--r': d.r, '--x': d.x, background: d.bg, color: d.fg, borderRadius: "calc(22*var(--u))", padding: "calc(24*var(--u))", minHeight: "calc(176*var(--u))", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "calc(18*var(--u))", border: "1px solid #D5E2B0" } as CSSProperties}>
+    <div className="fan lift" style={{ '--r': d.r, '--x': d.x, background: d.bg, color: d.fg, borderRadius: "calc(22*var(--u))", padding: "calc(24*var(--u))", minHeight: "calc(176*var(--u))", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "calc(18*var(--u))", border: "1px solid #BCE6F5" } as CSSProperties}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg><span className="mono" style={{ fontSize: "calc(12*var(--u))", opacity: "0.7" }}>{d.n}</span></div>
     <div><p className="disp" style={{ fontSize: "calc(20*var(--u))", fontWeight: "700", lineHeight: "1.15" }}>{d.t}</p><p style={{ margin: "calc(8*var(--u)) 0 0", fontSize: "calc(14*var(--u))", lineHeight: "1.45", opacity: "0.8" }}>{d.q}</p></div>
     </div>
@@ -376,14 +385,14 @@ export default function HomePage() {
     </div>
     </section>
 
-    <section id="results" className="scene long" style={{ background: "#EEF5DA", color: "#11131F" }}>
+    <section id="results" className="scene long" style={{ background: "#E1F7FF", color: "#11131F" }}>
     <div className="stage">
     <div style={{ height: "100%", maxWidth: "calc(1240*var(--u))", margin: "0 auto", padding: "calc(88*var(--u)) calc(32*var(--u)) calc(24*var(--u))", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", gap: "calc(30*var(--u))" }}>
     <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "calc(12*var(--u)) calc(24*var(--u))" }}>
     <div style={{ minWidth: "0" }}><p className="eyebrow" style={{ color: blue }}>Case study · Global health nonprofit</p><p className="disp" style={{ fontSize: "clamp(calc(24*var(--u)), 2.4vw, calc(34*var(--u)))", fontWeight: "700", marginTop: "calc(8*var(--u))", lineHeight: "1.1" }}>Building a full outbound pipeline <span className="ser" style={{ color: blue }}>from zero.</span></p></div>
     <div className="disp" style={{ display: "flex", alignItems: "baseline", gap: "calc(8*var(--u))", fontSize: "calc(16*var(--u))", fontWeight: "700", flex: "none" }}><span style={{ color: "#545866" }}>Week</span><span style={{ fontSize: "calc(44*var(--u))" }}><span style={{ display: "inline-flex", lineHeight: "1", height: "1em", overflow: "hidden", fontVariantNumeric: "tabular-nums" }}><span style={{ display: "inline-block", height: "1em", overflow: "hidden" }}><span className="wk-tens" style={{ display: "flex", flexDirection: "column", translate: "0 -1em" }}><span>0</span><span>1</span></span></span><span style={{ display: "inline-block", height: "1em", overflow: "hidden" }}><span className="wk-ones" style={{ display: "flex", flexDirection: "column", translate: "0 -12em" }}>{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2].map((n, i) => (<span key={i}>{n}</span>))}</span></span></span></span><span style={{ color: "#545866" }}>/ 12</span></div>
     </div>
-    <div style={{ height: "calc(4*var(--u))", borderRadius: "calc(999*var(--u))", background: "#D5E2B0", overflow: "hidden", flex: "none" }}><div className="cbar" style={{ height: "calc(4*var(--u))", background: accent }}></div></div>
+    <div style={{ height: "calc(4*var(--u))", borderRadius: "calc(999*var(--u))", background: "#BCE6F5", overflow: "hidden", flex: "none" }}><div className="cbar" style={{ height: "calc(4*var(--u))", background: accent }}></div></div>
     <div className="res-grid" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "calc(64*var(--u))", alignItems: "center" }}>
     <div className="stack" style={{ display: "flex", flexDirection: "column", gap: "calc(24*var(--u))", minWidth: "0" }}>
     {(chapters).map((c, c_i) => (<Fragment key={c_i}>
@@ -395,9 +404,9 @@ export default function HomePage() {
     </Fragment>))}
     </div>
     <div className="res-stats" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "calc(16*var(--u))", minWidth: "0" }}>
-    <div className="on" style={{ '--a': "18%", '--b': "26%", background: "#FFFFFF", border: "1px solid #D5E2B0", borderRadius: "calc(20*var(--u))", padding: "calc(24*var(--u)) calc(26*var(--u))", boxSizing: "border-box", minHeight: "calc(164*var(--u))", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "calc(10*var(--u))", minWidth: "0" } as CSSProperties}><p style={{ margin: "0", fontSize: "calc(13*var(--u))", color: "#545866" }}>Prospects sourced</p><div><p className="disp" style={{ fontSize: "clamp(calc(34*var(--u)), 3.2vw, calc(48*var(--u)))", whiteSpace: "nowrap", fontWeight: "700" }}><span style={{ display: "inline-flex", lineHeight: "1", height: "1em", overflow: "hidden", fontVariantNumeric: "tabular-nums" }}>{(pros.chars).map((c, c_i) => (<Fragment key={c_i}>{(c.dig) && (<Fragment><span style={{ display: "inline-block", height: "1em", overflow: "hidden" }}><span className="roll" style={{ display: "flex", flexDirection: "column", '--d': c.d, '--a': pros.a, '--b': pros.b, translate: `0 calc(${c.d} * -1em)` } as CSSProperties}><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></Fragment>)}{(c.nd) && (<Fragment><span>{c.ch}</span></Fragment>)}</Fragment>))}</span><span>+</span></p><p className="mono" style={{ margin: "calc(6*var(--u)) 0 0", fontSize: "calc(11*var(--u))", color: "#545866" }}>5,000+ people · 600+ orgs</p></div></div>
+    <div className="on" style={{ '--a': "18%", '--b': "26%", background: "#FFFFFF", border: "1px solid #BCE6F5", borderRadius: "calc(20*var(--u))", padding: "calc(24*var(--u)) calc(26*var(--u))", boxSizing: "border-box", minHeight: "calc(164*var(--u))", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "calc(10*var(--u))", minWidth: "0" } as CSSProperties}><p style={{ margin: "0", fontSize: "calc(13*var(--u))", color: "#545866" }}>Prospects sourced</p><div><p className="disp" style={{ fontSize: "clamp(calc(34*var(--u)), 3.2vw, calc(48*var(--u)))", whiteSpace: "nowrap", fontWeight: "700" }}><span style={{ display: "inline-flex", lineHeight: "1", height: "1em", overflow: "hidden", fontVariantNumeric: "tabular-nums" }}>{(pros.chars).map((c, c_i) => (<Fragment key={c_i}>{(c.dig) && (<Fragment><span style={{ display: "inline-block", height: "1em", overflow: "hidden" }}><span className="roll" style={{ display: "flex", flexDirection: "column", '--d': c.d, '--a': pros.a, '--b': pros.b, translate: `0 calc(${c.d} * -1em)` } as CSSProperties}><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></Fragment>)}{(c.nd) && (<Fragment><span>{c.ch}</span></Fragment>)}</Fragment>))}</span><span>+</span></p><p className="mono" style={{ margin: "calc(6*var(--u)) 0 0", fontSize: "calc(11*var(--u))", color: "#545866" }}>5,000+ people · 600+ orgs</p></div></div>
     <div className="on" style={{ '--a': "68%", '--b': "76%", background: accent, color: "#11131F", borderRadius: "calc(20*var(--u))", padding: "calc(24*var(--u)) calc(26*var(--u))", boxSizing: "border-box", minHeight: "calc(164*var(--u))", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "calc(10*var(--u))", minWidth: "0" } as CSSProperties}><p style={{ margin: "0", fontSize: "calc(13*var(--u))", fontWeight: "600" }}>Partnerships</p><div><p className="disp" style={{ fontSize: "clamp(calc(34*var(--u)), 3.2vw, calc(48*var(--u)))", whiteSpace: "nowrap", fontWeight: "700" }}><span style={{ display: "inline-flex", lineHeight: "1", height: "1em", overflow: "hidden", fontVariantNumeric: "tabular-nums" }}>{(part.chars).map((c, c_i) => (<Fragment key={c_i}>{(c.dig) && (<Fragment><span style={{ display: "inline-block", height: "1em", overflow: "hidden" }}><span className="roll" style={{ display: "flex", flexDirection: "column", '--d': c.d, '--a': part.a, '--b': part.b, translate: `0 calc(${c.d} * -1em)` } as CSSProperties}><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></Fragment>)}{(c.nd) && (<Fragment><span>{c.ch}</span></Fragment>)}</Fragment>))}</span></p>
-    <div style={{ display: "flex", gap: "calc(3*var(--u))", height: "calc(8*var(--u))", marginTop: "calc(10*var(--u))" }} aria-label="5 corporate, 3 referral, 5 co-hosting or program"><div className="seg" style={{ '--a': "70%", '--b': "78%", flex: "5", background: "#EEF5DA", borderRadius: "calc(4*var(--u))" } as CSSProperties}></div><div className="seg" style={{ '--a': "73%", '--b': "81%", flex: "3", background: blue, borderRadius: "calc(4*var(--u))" } as CSSProperties}></div><div className="seg" style={{ '--a': "76%", '--b': "84%", flex: "5", background: "#FFFFFF", borderRadius: "calc(4*var(--u))" } as CSSProperties}></div></div>
+    <div style={{ display: "flex", gap: "calc(3*var(--u))", height: "calc(8*var(--u))", marginTop: "calc(10*var(--u))" }} aria-label="5 corporate, 3 referral, 5 co-hosting or program"><div className="seg" style={{ '--a': "70%", '--b': "78%", flex: "5", background: "#E1F7FF", borderRadius: "calc(4*var(--u))" } as CSSProperties}></div><div className="seg" style={{ '--a': "73%", '--b': "81%", flex: "3", background: blue, borderRadius: "calc(4*var(--u))" } as CSSProperties}></div><div className="seg" style={{ '--a': "76%", '--b': "84%", flex: "5", background: "#FFFFFF", borderRadius: "calc(4*var(--u))" } as CSSProperties}></div></div>
     <p className="mono" style={{ margin: "calc(6*var(--u)) 0 0", fontSize: "calc(11*var(--u))", lineHeight: "1.5" }}>5 corporate · 3 referral · 5 co-hosting</p></div></div>
     <div className="on" style={{ '--a': "74%", '--b': "82%", background: "#FFFFFF", color: "#11131F", borderRadius: "calc(20*var(--u))", padding: "calc(24*var(--u)) calc(26*var(--u))", boxSizing: "border-box", minHeight: "calc(164*var(--u))", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "calc(10*var(--u))", minWidth: "0" } as CSSProperties}><p style={{ margin: "0", fontSize: "calc(13*var(--u))", color: "#545866" }}>One-time revenue</p><p className="disp" style={{ fontSize: "clamp(calc(34*var(--u)), 3.2vw, calc(48*var(--u)))", whiteSpace: "nowrap", fontWeight: "700" }}><span style={{ display: "inline-flex", lineHeight: "1", height: "1em", overflow: "hidden", fontVariantNumeric: "tabular-nums" }}>{(one.chars).map((c, c_i) => (<Fragment key={c_i}>{(c.dig) && (<Fragment><span style={{ display: "inline-block", height: "1em", overflow: "hidden" }}><span className="roll" style={{ display: "flex", flexDirection: "column", '--d': c.d, '--a': one.a, '--b': one.b, translate: `0 calc(${c.d} * -1em)` } as CSSProperties}><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></Fragment>)}{(c.nd) && (<Fragment><span>{c.ch}</span></Fragment>)}</Fragment>))}</span></p></div>
     <div className="on" style={{ '--a': "78%", '--b': "86%", background: blue, color: "#FFFFFF", borderRadius: "calc(20*var(--u))", padding: "calc(24*var(--u)) calc(26*var(--u))", boxSizing: "border-box", minHeight: "calc(164*var(--u))", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "calc(10*var(--u))", minWidth: "0" } as CSSProperties}><p style={{ margin: "0", fontSize: "calc(13*var(--u))" }}>Recurring revenue</p><p className="disp" style={{ fontSize: "clamp(calc(34*var(--u)), 3.2vw, calc(48*var(--u)))", whiteSpace: "nowrap", fontWeight: "700" }}><span style={{ display: "inline-flex", lineHeight: "1", height: "1em", overflow: "hidden", fontVariantNumeric: "tabular-nums" }}>{(rec.chars).map((c, c_i) => (<Fragment key={c_i}>{(c.dig) && (<Fragment><span style={{ display: "inline-block", height: "1em", overflow: "hidden" }}><span className="roll" style={{ display: "flex", flexDirection: "column", '--d': c.d, '--a': rec.a, '--b': rec.b, translate: `0 calc(${c.d} * -1em)` } as CSSProperties}><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></Fragment>)}{(c.nd) && (<Fragment><span>{c.ch}</span></Fragment>)}</Fragment>))}</span><span style={{ fontSize: "calc(16*var(--u))" }}>/mo</span></p></div>
@@ -414,14 +423,14 @@ export default function HomePage() {
     <div className="rv" style={{ borderTop: `2px solid ${accent}`, paddingTop: "calc(18*var(--u))" }}><p className="ser" style={{ fontSize: "calc(30*var(--u))", margin: "0", lineHeight: "1.15" }}>Started with no list and no process</p></div>
     <div className="rv" style={{ borderTop: `2px solid ${accent}`, paddingTop: "calc(18*var(--u))" }}><p className="ser" style={{ fontSize: "calc(30*var(--u))", margin: "0", lineHeight: "1.15" }}>No paid ads. Everything came from outbound and relationships.</p></div>
     </div>
-    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "calc(16*var(--u))", borderTop: "1px solid #D5E2B0", paddingTop: "calc(22*var(--u))" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "calc(16*var(--u))", borderTop: "1px solid #BCE6F5", paddingTop: "calc(22*var(--u))" }}>
     <p style={{ margin: "0", fontSize: "calc(13*var(--u))", color: "#545866", maxWidth: "calc(760*var(--u))", lineHeight: "1.5" }}>This client was a nonprofit, and revenue came from donations and partnerships rather than product sales. Results vary by business and are not guaranteed.</p>
     <div style={{ display: "flex", flexWrap: "wrap", gap: "calc(12*var(--u))" }}><a href="/case-study" target="_blank" rel="noopener noreferrer" className="btn" style={{ background: blue, color: "#FFFFFF" }}>See the full case study<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a><a href="#review" className="btn" style={{ background: accent, color: "#11131F" }}>Starting from zero? Get your free pipeline review</a></div>
     </div>
     </div>
     </section>
 
-    <section id="process" style={{ padding: "calc(112*var(--u)) 0 calc(96*var(--u))", background: "#F4F5EF" }}>
+    <section id="process" style={{ padding: "calc(112*var(--u)) 0 calc(96*var(--u))", background: "#F3F7FA" }}>
     <div className="wrap" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "calc(24*var(--u))", marginBottom: "calc(40*var(--u))" }}>
     <div style={{ display: "flex", flexDirection: "column", gap: "calc(14*var(--u))", maxWidth: "calc(900*var(--u))" }}>
     <p className="eyebrow rv" style={{ color: blue }}>How we work</p>
@@ -438,7 +447,7 @@ export default function HomePage() {
     </div>
     </Fragment>))}
     </div>
-    <div className="wrap" style={{ marginTop: "calc(20*var(--u))" }}><div style={{ height: "calc(4*var(--u))", borderRadius: "calc(999*var(--u))", background: "#E2E4DA", overflow: "hidden" }}><div className="pbar" style={{ height: "calc(4*var(--u))", background: blue }}></div></div></div>
+    <div className="wrap" style={{ marginTop: "calc(20*var(--u))" }}><div style={{ height: "calc(4*var(--u))", borderRadius: "calc(999*var(--u))", background: "#DDE5EA", overflow: "hidden" }}><div className="pbar" style={{ height: "calc(4*var(--u))", background: blue }}></div></div></div>
     <div className="wrap" style={{ marginTop: "calc(40*var(--u))" }}><p className="rv" style={{ margin: "0", fontSize: "calc(17*var(--u))", lineHeight: "1.6", color: "#3A3E4A", maxWidth: "calc(820*var(--u))" }}><strong>What you do:</strong> join qualified meetings, give us feedback on lead quality, and close. Everything else in the pipeline is ours to run.</p></div>
     </section>
 
@@ -450,7 +459,7 @@ export default function HomePage() {
     </div>
     <div style={{ flex: "1.8 1 calc(600*var(--u))", minWidth: "0", borderTop: "1.5px solid #11131F" }}>
     {(faq).map((f, f_i) => (<Fragment key={f_i}>
-    <details style={{ borderBottom: "1px solid #DDE0D6" }}>
+    <details style={{ borderBottom: "1px solid #D7E0E6" }}>
     <summary style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "calc(16*var(--u))", padding: "calc(22*var(--u)) 0", fontSize: "calc(18*var(--u))", fontWeight: "600" }}>{f.q}<span className="pl" style={{ fontSize: "calc(26*var(--u))", fontWeight: "400", color: blue }} aria-hidden="true">+</span></summary>
     <p style={{ margin: "0 0 calc(24*var(--u))", fontSize: "calc(16*var(--u))", lineHeight: "1.65", color: "#4A4E5A", maxWidth: "calc(720*var(--u))" }}>{f.a}</p>
     </details>
@@ -459,7 +468,7 @@ export default function HomePage() {
     </div>
     </section>
 
-    <section id="review" style={{ padding: "calc(112*var(--u)) 0", background: "#EEF5DA" }}>
+    <section id="review" style={{ padding: "calc(112*var(--u)) 0", background: "#E1F7FF" }}>
     <div className="circ" style={{ background: accent, margin: "0 calc(16*var(--u))", borderRadius: "calc(40*var(--u))", padding: "clamp(calc(40*var(--u)), 6vw, calc(96*var(--u))) 0" }}>
     <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: "calc(56*var(--u))" }}>
     <div style={{ flex: "1 1 calc(420*var(--u))", minWidth: "0", display: "flex", flexDirection: "column", gap: "calc(22*var(--u))" }}>
@@ -477,7 +486,7 @@ export default function HomePage() {
     </div>
     </section>
 
-    <footer style={{ background: "#F4F5EF", color: "#11131F" }}>
+    <footer style={{ background: "#F3F7FA", color: "#11131F" }}>
     <div className="wrap" style={{ paddingTop: "calc(72*var(--u))", paddingBottom: "calc(32*var(--u))", display: "flex", flexDirection: "column", gap: "calc(56*var(--u))" }}>
     <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "calc(48*var(--u))" }}>
     <div style={{ flex: "1 1 calc(320*var(--u))", minWidth: "0", maxWidth: "calc(420*var(--u))", display: "flex", flexDirection: "column", gap: "calc(18*var(--u))" }}>
@@ -491,7 +500,7 @@ export default function HomePage() {
     <nav aria-label="Services" style={{ display: "flex", flexDirection: "column", gap: "calc(12*var(--u))", fontSize: "calc(15*var(--u))" }}><p className="eyebrow" style={{ fontSize: "calc(11*var(--u))", color: "#545866", marginBottom: "calc(4*var(--u))" }}>Services</p><a href="#services" style={{ textDecoration: "none", color: "#11131F" }}>Growth Marketing</a><a href="#services" style={{ textDecoration: "none", color: "#11131F" }}>Growth Hacking</a><a href="#services" style={{ textDecoration: "none", color: "#11131F" }}>Business Development</a><a href="#revenue" style={{ textDecoration: "none", color: "#11131F" }}>Revenue and Reporting</a></nav>
     </div>
     </div>
-    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "calc(12*var(--u))", borderTop: "1px solid #D5E2B0", paddingTop: "calc(24*var(--u))", fontSize: "calc(13*var(--u))", color: "#545866" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "calc(12*var(--u))", borderTop: "1px solid #BCE6F5", paddingTop: "calc(24*var(--u))", fontSize: "calc(13*var(--u))", color: "#545866" }}>
     <span>© 2026 FuelMails</span>
     <span className="ser" style={{ fontSize: "calc(20*var(--u))", color: "#11131F" }}>Pipeline you can forecast.</span>
     </div>
